@@ -1,6 +1,7 @@
 'use client';
 import React, { useState } from 'react';
 import Link from 'next/link';
+import { API_BASE_URL } from '@/lib/api';
 import { FaEnvelope, FaMapMarkerAlt, FaPaperPlane, FaPhoneAlt, FaWhatsapp, FaLinkedin, FaGithub, FaTelegram, FaDiscord, FaTwitter } from 'react-icons/fa';
 
 const ContactCard = () => {
@@ -26,7 +27,7 @@ const ContactCard = () => {
         setSubmitError('');
 
         try {
-            const res = await fetch('http://localhost:5000/api/v1/inquiries', {
+            const res = await fetch(`${API_BASE_URL}/inquiries`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({

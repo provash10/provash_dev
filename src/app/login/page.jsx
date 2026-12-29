@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import React, { useState } from "react";
 import { Lock, Mail, ArrowRight, Eye, EyeOff, ShieldAlert, Sparkles } from "lucide-react";
+import { API_BASE_URL } from "@/lib/api";
 
 // client login authentication page
 export default function LoginPage() {
@@ -23,7 +24,7 @@ export default function LoginPage() {
 		setIsLoading(true);
 
 		try {
-			const res = await fetch("http://localhost:5000/api/v1/auth/login", {
+			const res = await fetch(`${API_BASE_URL}/auth/login`, {
 				method: "POST",
 				headers: { "Content-Type": "application/json" },
 				body: JSON.stringify({ email, password }),

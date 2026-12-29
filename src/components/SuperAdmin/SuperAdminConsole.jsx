@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import React, { useEffect, useState } from "react";
+import { API_BASE_URL } from "@/lib/api";
 import {
 	Shield,
 	Users,
@@ -100,7 +101,7 @@ export default function SuperAdminConsole() {
 		setIsLoading(true);
 		try {
 			// fetch super admin stats from dedicated super admin module
-			const statsRes = await fetch("http://localhost:5000/api/v1/super-admin/stats", {
+			const statsRes = await fetch(`${API_BASE_URL}/super-admin/stats`, {
 				headers: { Authorization: `Bearer ${authToken}` },
 			});
 			const statsData = await statsRes.json();
@@ -109,7 +110,7 @@ export default function SuperAdminConsole() {
 			}
 
 			// fetch all users from dedicated super admin module
-			const usersRes = await fetch("http://localhost:5000/api/v1/super-admin/users", {
+			const usersRes = await fetch(`${API_BASE_URL}/super-admin/users`, {
 				headers: { Authorization: `Bearer ${authToken}` },
 			});
 			const usersData = await usersRes.json();
@@ -118,7 +119,7 @@ export default function SuperAdminConsole() {
 			}
 
 			// fetch inquiries
-			const inquiriesRes = await fetch("http://localhost:5000/api/v1/inquiries", {
+			const inquiriesRes = await fetch(`${API_BASE_URL}/inquiries`, {
 				headers: { Authorization: `Bearer ${authToken}` },
 			});
 			const inquiriesData = await inquiriesRes.json();
@@ -127,7 +128,7 @@ export default function SuperAdminConsole() {
 			}
 
 			// fetch all services
-			const servicesRes = await fetch("http://localhost:5000/api/v1/services/admin/all", {
+			const servicesRes = await fetch(`${API_BASE_URL}/services/admin/all`, {
 				headers: { Authorization: `Bearer ${authToken}` },
 			});
 			const servicesData = await servicesRes.json();
@@ -199,8 +200,8 @@ export default function SuperAdminConsole() {
 
 		try {
 			const url = editingServiceId
-				? `http://localhost:5000/api/v1/services/${editingServiceId}`
-				: "http://localhost:5000/api/v1/services";
+				? `${API_BASE_URL}/services/${editingServiceId}`
+				: `${API_BASE_URL}/services`;
 			const method = editingServiceId ? "PATCH" : "POST";
 
 			const res = await fetch(url, {
@@ -246,7 +247,7 @@ export default function SuperAdminConsole() {
 	const handleDeleteService = async (serviceId) => {
 		if (!confirm("Are you sure you want to delete this service?")) return;
 		try {
-			const res = await fetch(`http://localhost:5000/api/v1/services/${serviceId}`, {
+			const res = await fetch(`${API_BASE_URL}/services/${serviceId}`, {
 				method: "DELETE",
 				headers: { Authorization: `Bearer ${token}` },
 			});
@@ -262,7 +263,7 @@ export default function SuperAdminConsole() {
 	// handle toggle service active status
 	const handleToggleServiceActive = async (serviceId, currentActive) => {
 		try {
-			const res = await fetch(`http://localhost:5000/api/v1/services/${serviceId}`, {
+			const res = await fetch(`${API_BASE_URL}/services/${serviceId}`, {
 				method: "PATCH",
 				headers: {
 					"Content-Type": "application/json",
@@ -286,7 +287,7 @@ export default function SuperAdminConsole() {
 		setStaffMessage({ type: "", text: "" });
 
 		try {
-			const res = await fetch("http://localhost:5000/api/v1/super-admin/create-staff", {
+			const res = await fetch(`${API_BASE_URL}/super-admin/create-staff`, {
 				method: "POST",
 				headers: {
 					"Content-Type": "application/json",
@@ -341,7 +342,7 @@ export default function SuperAdminConsole() {
 		const newStatus = currentStatus === "ACTIVE" ? "BLOCKED" : "ACTIVE";
 		try {
 			const res = await fetch(
-				`http://localhost:5000/api/v1/super-admin/users/${userId}/status`,
+				`${API_BASE_URL}/super-admin/users/${userId}/status`,
 				{
 					method: "PATCH",
 					headers: {
@@ -363,7 +364,7 @@ export default function SuperAdminConsole() {
 	// handle inquiry status update
 	const handleUpdateInquiryStatus = async (inquiryId, newStatus) => {
 		try {
-			const res = await fetch(`http://localhost:5000/api/v1/inquiries/${inquiryId}/status`, {
+			const res = await fetch(`${API_BASE_URL}/inquiries/${inquiryId}/status`, {
 				method: "PATCH",
 				headers: {
 					"Content-Type": "application/json",

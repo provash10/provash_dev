@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import React, { useState, useEffect } from "react";
+import { API_BASE_URL } from "@/lib/api";
 import {
 	Code2,
 	Sparkles,
@@ -263,7 +264,7 @@ export default function AgencyHome() {
 	useEffect(() => {
 		const loadTestimonials = async () => {
 			try {
-				const res = await fetch("http://localhost:5000/api/v1/testimonials");
+				const res = await fetch(`${API_BASE_URL}/testimonials`);
 				const data = await res.json();
 				if (data.success && Array.isArray(data.data) && data.data.length > 0) {
 					// format database testimonials for cards
@@ -294,7 +295,7 @@ export default function AgencyHome() {
 		setInquiryStatus({ type: "", text: "" });
 
 		try {
-			const res = await fetch("http://localhost:5000/api/v1/inquiries", {
+			const res = await fetch(`${API_BASE_URL}/inquiries`, {
 				method: "POST",
 				headers: { "Content-Type": "application/json" },
 				body: JSON.stringify({

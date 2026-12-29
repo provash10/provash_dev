@@ -3,6 +3,7 @@
 import React, { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
 import { useSearchParams, useRouter } from "next/navigation";
+import { API_BASE_URL } from "@/lib/api";
 import {
 	ShieldCheck,
 	CreditCard,
@@ -41,7 +42,7 @@ function CheckoutContent() {
 
 		const fetchDetails = async () => {
 			try {
-				const res = await fetch(`http://localhost:5000/api/v1/payments/${txn}`);
+				const res = await fetch(`${API_BASE_URL}/payments/${txn}`);
 				const data = await res.json();
 				if (data.success && data.data) {
 					setPaymentData(data.data);
@@ -63,7 +64,7 @@ function CheckoutContent() {
 
 		try {
 			const res = await fetch(
-				`http://localhost:5000/api/v1/payments/verify/${txn || "demo"}`,
+				`${API_BASE_URL}/payments/verify/${txn || "demo"}`,
 				{
 					method: "POST",
 					headers: { "Content-Type": "application/json" },

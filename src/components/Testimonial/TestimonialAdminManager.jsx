@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import { API_BASE_URL } from "@/lib/api";
 import {
 	MessageSquareQuote,
 	Plus,
@@ -42,7 +43,7 @@ export default function TestimonialAdminManager({ token }) {
 	const fetchTestimonials = async () => {
 		setIsLoading(true);
 		try {
-			const res = await fetch("http://localhost:5000/api/v1/testimonials/admin/all", {
+			const res = await fetch(`${API_BASE_URL}/testimonials/admin/all`, {
 				headers: { Authorization: `Bearer ${token}` },
 			});
 			const data = await res.json();
@@ -50,7 +51,7 @@ export default function TestimonialAdminManager({ token }) {
 				setTestimonials(data.data);
 			} else {
 				// public fallback fetch
-				const pubRes = await fetch("http://localhost:5000/api/v1/testimonials");
+				const pubRes = await fetch(`${API_BASE_URL}/testimonials`);
 				const pubData = await pubRes.json();
 				if (pubData.success && Array.isArray(pubData.data)) {
 					setTestimonials(pubData.data);
@@ -116,8 +117,8 @@ export default function TestimonialAdminManager({ token }) {
 		};
 
 		const url = editingId
-			? `http://localhost:5000/api/v1/testimonials/${editingId}`
-			: "http://localhost:5000/api/v1/testimonials";
+			? `${API_BASE_URL}/testimonials/${editingId}`
+			: `${API_BASE_URL}/testimonials`;
 		const method = editingId ? "PATCH" : "POST";
 
 		try {
@@ -167,7 +168,7 @@ export default function TestimonialAdminManager({ token }) {
 	const handleDelete = async (id) => {
 		if (!confirm("Are you sure you want to delete this review?")) return;
 		try {
-			const res = await fetch(`http://localhost:5000/api/v1/testimonials/${id}`, {
+			const res = await fetch(`${API_BASE_URL}/testimonials/${id}`, {
 				method: "DELETE",
 				headers: { Authorization: `Bearer ${token}` },
 			});
@@ -183,7 +184,7 @@ export default function TestimonialAdminManager({ token }) {
 	// handle toggle publish status
 	const handleTogglePublish = async (item) => {
 		try {
-			const res = await fetch(`http://localhost:5000/api/v1/testimonials/${item.id}`, {
+			const res = await fetch(`${API_BASE_URL}/testimonials/${item.id}`, {
 				method: "PATCH",
 				headers: {
 					"Content-Type": "application/json",

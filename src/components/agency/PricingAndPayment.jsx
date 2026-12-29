@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { Check, CreditCard, ShieldCheck, Zap, X, ArrowRight } from "lucide-react";
+import { API_BASE_URL } from "@/lib/api";
 
 // agency pricing plans
 const plansData = [
@@ -92,7 +93,7 @@ export default function PricingAndPayment() {
 		};
 
 		try {
-			const res = await fetch("http://localhost:5000/api/v1/payments/initiate", {
+			const res = await fetch(`${API_BASE_URL}/payments/initiate`, {
 				method: "POST",
 				headers: { "Content-Type": "application/json" },
 				body: JSON.stringify(payload),

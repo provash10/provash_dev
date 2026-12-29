@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import React, { useEffect, useState } from "react";
+import { API_BASE_URL } from "@/lib/api";
 import {
 	User,
 	MessageSquare,
@@ -52,7 +53,7 @@ export default function UserConsole() {
 	const fetchMyInquiries = async (authToken) => {
 		setIsLoading(true);
 		try {
-			const res = await fetch("http://localhost:5000/api/v1/inquiries/my-inquiries", {
+			const res = await fetch(`${API_BASE_URL}/inquiries/my-inquiries`, {
 				headers: { Authorization: `Bearer ${authToken}` },
 			});
 			const data = await res.json();

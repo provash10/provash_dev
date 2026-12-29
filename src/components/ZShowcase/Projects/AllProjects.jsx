@@ -4,6 +4,7 @@ import { FaGithub, FaExternalLinkAlt, FaSearch } from "react-icons/fa";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import ProjectCard from "@/components/Cards/Showcase/ProjectCard";
+import { API_BASE_URL } from "@/lib/api";
 
 const projectsData = [
   {
@@ -58,7 +59,7 @@ const projectsData = [
       "High-throughput enterprise REST API with JWT authentication, refresh token rotation, Prisma ORM, and PostgreSQL caching.",
     techStack: ["Node.js", "Express.js", "PostgreSQL", "Prisma ORM", "Redis", "JWT"],
     image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=800&auto=format&fit=crop&q=80",
-    liveUrl: "http://localhost:5000/api/v1/health",
+    liveUrl: `${API_BASE_URL}/services`,
     githubUrl: "https://github.com/provash10/ecommerce-backend-api",
   },
   {
@@ -69,7 +70,7 @@ const projectsData = [
       "Dedicated microservice for processing bKash tokenized checkout, SSLCommerz, and Stripe webhooks with idempotent logging.",
     techStack: ["Express.js", "TypeScript", "bKash API", "Stripe SDK", "Zod", "Docker"],
     image: "https://images.unsplash.com/photo-1563986768609-322da13575f3?w=800&auto=format&fit=crop&q=80",
-    liveUrl: "http://localhost:5000/api/v1/payment/health",
+    liveUrl: `${API_BASE_URL}/testimonials`,
     githubUrl: "https://github.com/provash10/payment-webhook-service",
   },
 ];
@@ -102,7 +103,7 @@ const AllProjects = () => {
   useEffect(() => {
     const loadProjects = async () => {
       try {
-        const res = await fetch("http://localhost:5000/api/v1/portfolio");
+        const res = await fetch(`${API_BASE_URL}/portfolio`);
         const data = await res.json();
         if (data.success && Array.isArray(data.data) && data.data.length > 0) {
           // merge database projects with initial showcase

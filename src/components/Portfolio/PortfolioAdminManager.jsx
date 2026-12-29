@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import { API_BASE_URL } from "@/lib/api";
 import {
 	FolderKanban,
 	Plus,
@@ -45,7 +46,7 @@ export default function PortfolioAdminManager({ token }) {
 	const fetchProjects = async () => {
 		setIsLoading(true);
 		try {
-			const res = await fetch("http://localhost:5000/api/v1/portfolio");
+			const res = await fetch(`${API_BASE_URL}/portfolio`);
 			const data = await res.json();
 			if (data.success && Array.isArray(data.data)) {
 				setProjects(data.data);
@@ -128,8 +129,8 @@ export default function PortfolioAdminManager({ token }) {
 		};
 
 		const url = editingProjectId
-			? `http://localhost:5000/api/v1/portfolio/${editingProjectId}`
-			: "http://localhost:5000/api/v1/portfolio";
+			? `${API_BASE_URL}/portfolio/${editingProjectId}`
+			: `${API_BASE_URL}/portfolio`;
 		const method = editingProjectId ? "PATCH" : "POST";
 
 		try {
@@ -179,7 +180,7 @@ export default function PortfolioAdminManager({ token }) {
 	const handleDelete = async (projectId) => {
 		if (!confirm("Are you sure you want to delete this project?")) return;
 		try {
-			const res = await fetch(`http://localhost:5000/api/v1/portfolio/${projectId}`, {
+			const res = await fetch(`${API_BASE_URL}/portfolio/${projectId}`, {
 				method: "DELETE",
 				headers: { Authorization: `Bearer ${token}` },
 			});
@@ -195,7 +196,7 @@ export default function PortfolioAdminManager({ token }) {
 	// handle toggle featured
 	const handleToggleFeatured = async (project) => {
 		try {
-			const res = await fetch(`http://localhost:5000/api/v1/portfolio/${project.id}`, {
+			const res = await fetch(`${API_BASE_URL}/portfolio/${project.id}`, {
 				method: "PATCH",
 				headers: {
 					"Content-Type": "application/json",

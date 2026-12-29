@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import React, { useEffect, useState } from "react";
+import { API_BASE_URL } from "@/lib/api";
 import {
 	Shield,
 	Laptop,
@@ -56,7 +57,7 @@ export default function ProjectManagerConsole() {
 	const fetchPmOverview = async (authToken) => {
 		setIsLoading(true);
 		try {
-			const res = await fetch("http://localhost:5000/api/v1/project-manager/overview", {
+			const res = await fetch(`${API_BASE_URL}/project-manager/overview`, {
 				headers: { Authorization: `Bearer ${authToken}` },
 			});
 			const data = await res.json();
@@ -73,7 +74,7 @@ export default function ProjectManagerConsole() {
 	// handle project sprint status update
 	const handleUpdateStatus = async (inquiryId, newStatus) => {
 		try {
-			const res = await fetch(`http://localhost:5000/api/v1/inquiries/${inquiryId}/status`, {
+			const res = await fetch(`${API_BASE_URL}/inquiries/${inquiryId}/status`, {
 				method: "PATCH",
 				headers: {
 					"Content-Type": "application/json",

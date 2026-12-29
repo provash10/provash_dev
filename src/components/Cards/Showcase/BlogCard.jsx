@@ -2,6 +2,7 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import WordPressEditor from './WordPressEditor';
+import { API_BASE_URL } from '@/lib/api';
 import {
     FaSearch,
     FaClock,
@@ -244,7 +245,7 @@ const BlogCard = () => {
     const loadData = async () => {
         try {
             // fetch categories
-            const catRes = await fetch('http://localhost:5000/api/v1/blogs/categories');
+            const catRes = await fetch(`${API_BASE_URL}/blogs/categories`);
             const catData = await catRes.json();
             if (catData.success && catData.data && Array.isArray(catData.data.categories)) {
                 // filter out any old legacy categories
@@ -256,7 +257,7 @@ const BlogCard = () => {
             }
 
             // fetch blogs
-            const blogRes = await fetch('http://localhost:5000/api/v1/blogs');
+            const blogRes = await fetch(`${API_BASE_URL}/blogs`);
             const blogData = await blogRes.json();
             if (blogData.success && Array.isArray(blogData.data) && blogData.data.length > 0) {
                 setBlogs(blogData.data);
@@ -329,7 +330,7 @@ const BlogCard = () => {
         };
 
         try {
-            const res = await fetch('http://localhost:5000/api/v1/blogs', {
+            const res = await fetch(`${API_BASE_URL}/blogs`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json'

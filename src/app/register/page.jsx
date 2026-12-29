@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import React, { useState } from "react";
 import { User, Lock, Mail, Phone, ArrowRight, Eye, EyeOff, ShieldAlert, CheckCircle2, Sparkles } from "lucide-react";
+import { API_BASE_URL } from "@/lib/api";
 
 // client register authentication page
 export default function RegisterPage() {
@@ -26,7 +27,7 @@ export default function RegisterPage() {
 		setIsLoading(true);
 
 		try {
-			const res = await fetch("http://localhost:5000/api/v1/auth/register", {
+			const res = await fetch(`${API_BASE_URL}/auth/register`, {
 				method: "POST",
 				headers: { "Content-Type": "application/json" },
 				body: JSON.stringify({ name, email, phone, password }),

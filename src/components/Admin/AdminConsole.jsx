@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import React, { useEffect, useState } from "react";
+import { API_BASE_URL } from "@/lib/api";
 import {
 	Shield,
 	Users,
@@ -77,7 +78,7 @@ export default function AdminConsole() {
 	const fetchAdminOverview = async (authToken) => {
 		setIsLoading(true);
 		try {
-			const res = await fetch("http://localhost:5000/api/v1/admin/overview", {
+			const res = await fetch(`${API_BASE_URL}/admin/overview`, {
 				headers: { Authorization: `Bearer ${authToken}` },
 			});
 			const data = await res.json();
@@ -86,7 +87,7 @@ export default function AdminConsole() {
 			}
 
 			// fetch all services
-			const servicesRes = await fetch("http://localhost:5000/api/v1/services/admin/all", {
+			const servicesRes = await fetch(`${API_BASE_URL}/services/admin/all`, {
 				headers: { Authorization: `Bearer ${authToken}` },
 			});
 			const servicesData = await servicesRes.json();
@@ -103,7 +104,7 @@ export default function AdminConsole() {
 	// handle inquiry status update
 	const handleUpdateInquiryStatus = async (inquiryId, newStatus) => {
 		try {
-			const res = await fetch(`http://localhost:5000/api/v1/inquiries/${inquiryId}/status`, {
+			const res = await fetch(`${API_BASE_URL}/inquiries/${inquiryId}/status`, {
 				method: "PATCH",
 				headers: {
 					"Content-Type": "application/json",
@@ -178,8 +179,8 @@ export default function AdminConsole() {
 
 		try {
 			const url = editingServiceId
-				? `http://localhost:5000/api/v1/services/${editingServiceId}`
-				: "http://localhost:5000/api/v1/services";
+				? `${API_BASE_URL}/services/${editingServiceId}`
+				: `${API_BASE_URL}/services`;
 			const method = editingServiceId ? "PATCH" : "POST";
 
 			const res = await fetch(url, {
@@ -225,7 +226,7 @@ export default function AdminConsole() {
 	const handleDeleteService = async (serviceId) => {
 		if (!confirm("Are you sure you want to delete this service?")) return;
 		try {
-			const res = await fetch(`http://localhost:5000/api/v1/services/${serviceId}`, {
+			const res = await fetch(`${API_BASE_URL}/services/${serviceId}`, {
 				method: "DELETE",
 				headers: { Authorization: `Bearer ${token}` },
 			});
@@ -241,7 +242,7 @@ export default function AdminConsole() {
 	// handle toggle service active
 	const handleToggleServiceActive = async (serviceId, currentActive) => {
 		try {
-			const res = await fetch(`http://localhost:5000/api/v1/services/${serviceId}`, {
+			const res = await fetch(`${API_BASE_URL}/services/${serviceId}`, {
 				method: "PATCH",
 				headers: {
 					"Content-Type": "application/json",
