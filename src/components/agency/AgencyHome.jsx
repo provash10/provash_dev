@@ -350,11 +350,11 @@ export default function AgencyHome() {
 		<div className="w-full bg-[#050b17] text-white" suppressHydrationWarning>
 			{/* hero banner flush with navbar untouched as requested */}
 			<section className="w-full relative z-10 overflow-hidden bg-gradient-to-b from-[#071329] via-[#091b3a] to-slate-950 border-b border-slate-800/80 pt-2 pb-0 md:pt-3 md:pb-0 px-4 sm:px-6 lg:px-8 shadow-2xl">
-				<div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-cyan-500/10 rounded-full blur-3xl pointer-events-none" />
-				<div className="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-blue-600/10 rounded-full blur-3xl pointer-events-none" />
+				<div className="absolute top-0 left-1/4 w-64 h-64 sm:w-[400px] sm:h-[400px] lg:w-[500px] lg:h-[500px] bg-cyan-500/10 rounded-full blur-3xl pointer-events-none" />
+				<div className="absolute bottom-0 right-1/4 w-64 h-64 sm:w-[400px] sm:h-[400px] lg:w-[500px] lg:h-[500px] bg-blue-600/10 rounded-full blur-3xl pointer-events-none" />
 
 				<div className="relative z-10 max-w-7xl mx-auto">
-					<div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center -mb-4 sm:-mb-6 lg:-mb-7">
+					<div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 items-center -mb-2 sm:-mb-6 lg:-mb-7">
 						{/* left column headline description and cta */}
 						<div className="lg:col-span-7 space-y-6 text-center lg:text-left">
 							<div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cyan-950/90 border border-cyan-500/40 text-cyan-300 text-xs md:text-sm font-semibold shadow-inner">
@@ -411,7 +411,7 @@ export default function AgencyHome() {
 			</section>
 
 			{/* enterprise tech icons marquee attached directly to banner */}
-			<section className="w-full relative z-30 -mt-20 sm:-mt-22 md:-mt-24">
+			<section className="w-full relative z-30 -mt-10 sm:-mt-20 md:-mt-24">
 				<TechMarquee />
 			</section>
 
@@ -842,7 +842,7 @@ export default function AgencyHome() {
 							{[...testimonialsList, ...testimonialsList].map((item, idx) => (
 								<div
 									key={`${item.author}-${idx}`}
-									className="w-[340px] sm:w-[380px] md:w-[420px] shrink-0 group rounded-3xl bg-[#09152a]/90 backdrop-blur-xl border border-cyan-500/25 hover:border-cyan-400 p-6 md:p-8 flex flex-col justify-between space-y-5 shadow-[0_4px_25px_rgba(6,182,212,0.12)] hover:shadow-[0_8px_35px_rgba(6,182,212,0.25)] transition-all duration-300 hover:-translate-y-1"
+									className="w-[280px] sm:w-[360px] md:w-[420px] shrink-0 group rounded-3xl bg-[#09152a]/90 backdrop-blur-xl border border-cyan-500/25 hover:border-cyan-400 p-5 sm:p-6 md:p-8 flex flex-col justify-between space-y-4 sm:space-y-5 shadow-[0_4px_25px_rgba(6,182,212,0.12)] hover:shadow-[0_8px_35px_rgba(6,182,212,0.25)] transition-all duration-300 hover:-translate-y-1"
 								>
 									{/* rating stars */}
 									<div className="flex items-center gap-1 text-amber-400">

@@ -2,6 +2,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import NavigationManager from "@/components/HeaderFooter/NavigationManager";
 import QueryProvider from "@/providers/QueryProvider";
+import GoogleAuthProvider from "@/providers/GoogleAuthProvider";
 import FloatingChat from "@/components/FloatingChat/FloatingChat";
 
 const geistSans = Geist({
@@ -63,10 +64,12 @@ export default function RootLayout({ children }) {
 				suppressHydrationWarning
 			>
 				<QueryProvider>
-					<NavigationManager />
-					<main className="w-full">{children}</main>
-					{/* floating chat client widget */}
-					<FloatingChat />
+					<GoogleAuthProvider>
+						<NavigationManager />
+						<main className="w-full">{children}</main>
+						{/* floating chat client widget */}
+						<FloatingChat />
+					</GoogleAuthProvider>
 				</QueryProvider>
 			</body>
 		</html>

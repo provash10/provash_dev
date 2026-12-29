@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import React, { useState } from "react";
 import { User, Lock, Mail, Phone, ArrowRight, Eye, EyeOff, ShieldAlert, CheckCircle2, Sparkles } from "lucide-react";
 import { API_BASE_URL } from "@/lib/api";
+import GoogleLoginButton from "@/components/Credentials/GoogleLoginButton";
 
 // client register authentication page
 export default function RegisterPage() {
@@ -65,8 +66,8 @@ export default function RegisterPage() {
 	};
 
 	return (
-		<div className="min-h-[85vh] flex items-center justify-center py-10 px-4">
-			<div className="w-full max-w-md rounded-3xl bg-slate-900/80 border border-slate-800 backdrop-blur-xl p-8 shadow-2xl space-y-6 relative overflow-hidden">
+		<div className="min-h-[85vh] flex items-center justify-center py-8 sm:py-10 px-3 sm:px-4">
+			<div className="w-full max-w-md rounded-2xl sm:rounded-3xl bg-slate-900/80 border border-slate-800 backdrop-blur-xl p-5 sm:p-8 shadow-2xl space-y-5 sm:space-y-6 relative overflow-hidden">
 				<div className="absolute -top-16 -left-16 w-48 h-48 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none" />
 				<div className="absolute -bottom-16 -right-16 w-48 h-48 bg-blue-600/10 rounded-full blur-3xl pointer-events-none" />
 
@@ -190,6 +191,18 @@ export default function RegisterPage() {
 						<ArrowRight className="w-4 h-4" />
 					</button>
 				</form>
+
+				{/* google login option */}
+				<div className="relative z-10 space-y-3">
+					<div className="flex items-center gap-3 my-1">
+						<div className="h-px bg-slate-800 flex-1" />
+						<span className="text-[11px] text-slate-500 uppercase tracking-wider">
+							Or continue with
+						</span>
+						<div className="h-px bg-slate-800 flex-1" />
+					</div>
+					<GoogleLoginButton onError={setError} />
+				</div>
 
 				{/* footer redirect */}
 				<p className="text-center text-xs text-slate-400 relative z-10 pt-2 border-t border-slate-800">

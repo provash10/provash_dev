@@ -76,10 +76,10 @@ export default function FloatingChat() {
 	if (!mounted) return null;
 
 	return (
-		<div className="fixed bottom-6 right-6 z-50 select-none">
+		<div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 select-none">
 			{/* chat popup window */}
 			{isOpen && (
-				<div className="fixed sm:absolute bottom-20 right-0 w-[calc(100vw-2rem)] sm:w-[380px] max-w-[380px] h-[520px] max-h-[calc(100vh-6rem)] rounded-3xl bg-[#071329]/95 border border-cyan-500/35 shadow-[0_10px_50px_rgba(0,0,0,0.8),0_0_30px_rgba(6,182,212,0.25)] backdrop-blur-2xl flex flex-col overflow-hidden animate-in fade-in slide-in-from-bottom-5 duration-300">
+				<div className="fixed sm:absolute bottom-20 left-4 right-4 sm:left-auto sm:right-0 sm:w-[380px] max-w-[380px] sm:max-w-[380px] mx-auto sm:mx-0 h-[480px] sm:h-[520px] max-h-[calc(100vh-6rem)] rounded-3xl bg-[#071329]/95 border border-cyan-500/35 shadow-[0_10px_50px_rgba(0,0,0,0.8),0_0_30px_rgba(6,182,212,0.25)] backdrop-blur-2xl flex flex-col overflow-hidden animate-in fade-in slide-in-from-bottom-5 duration-300">
 					{/* chat header */}
 					<div className="p-4 bg-gradient-to-r from-[#0c214d] via-[#091b3a] to-[#071329] border-b border-cyan-500/25 flex items-center justify-between">
 						<div className="flex items-center gap-3">
