@@ -104,9 +104,9 @@ const Navbar = () => {
 				</div>
 			</div>
 
-			{/* mobile navigation drawer */}
+			{/* mobile navigation dropdown aligned to right with fit-content pills */}
 			{isMobileMenuOpen && (
-				<div className="md:hidden mt-3 pt-3 border-t border-slate-800/80 flex flex-col gap-2 pb-1">
+				<div className="md:hidden absolute right-3 sm:right-4 top-full mt-2 p-2.5 rounded-2xl bg-slate-950/95 border border-slate-800/90 shadow-2xl shadow-black/60 backdrop-blur-xl flex flex-col items-end gap-2 z-50">
 					{navLinks.map((item) => {
 						const isActive = item.exact
 							? pathname === item.href
@@ -117,12 +117,12 @@ const Navbar = () => {
 								key={item.href}
 								href={item.href}
 								onClick={() => setIsMobileMenuOpen(false)}
-								className={`px-4 py-2.5 rounded-xl text-sm font-semibold transition-all border ${
+								className={`w-fit px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all border whitespace-nowrap ${
 									item.variant === "portfolio"
 										? "text-cyan-300 bg-slate-900 border-cyan-500/40"
 										: isActive
 											? "text-white bg-blue-600/30 border-blue-500"
-											: "text-slate-300 hover:text-white bg-slate-900/60 border-slate-800/80"
+											: "text-slate-300 hover:text-white bg-slate-900/70 border-slate-800/80"
 								}`}
 							>
 								{item.label}
