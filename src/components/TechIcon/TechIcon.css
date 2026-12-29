@@ -42,3 +42,25 @@
 .animate-fadeIn {
   animation: fadeIn 0.2s ease-out forwards;
 }
+
+/* continuous in-place icon rotation with pause on hover */
+@keyframes techIconSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.tech-icon-spin {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: techIconSpin 7s linear infinite;
+}
+
+.tech-item-wrapper:hover .tech-icon-spin,
+.tech-icon-spin.is-paused {
+  animation-play-state: paused;
+}

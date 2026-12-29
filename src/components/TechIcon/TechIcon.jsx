@@ -78,7 +78,7 @@ const TechIcon = () => {
                                 className={`tech-icon-circle ${isPinned ? 'ring-2 ring-cyan-400 scale-110 bg-slate-800' : ''}`}
                                 onClick={() => togglePin(tech.id)}
                             >
-                                <div className='transition-all duration-300 group-hover:rotate-6 flex items-center justify-center'>
+                                <div className={`tech-icon-spin transition-transform duration-300 ${isPinned ? 'is-paused' : ''}`}>
                                     {tech.icon}
                                 </div>
                             </div>
