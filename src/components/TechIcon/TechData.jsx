@@ -1,7 +1,6 @@
 import React from 'react';
-import { FaJs, FaReact, FaNodeJs, FaGithub, FaFileUpload } from 'react-icons/fa';
+import { FaReact, FaNodeJs, FaGithub, FaFileUpload } from 'react-icons/fa';
 import { 
-    SiTypescript, 
     SiNextdotjs, 
     SiTailwindcss, 
     SiShadcnui, 
@@ -33,7 +32,14 @@ export const techStackData = [
         name: 'JavaScript',
         mainCategory: 'frontend',
         category: 'Programming Language',
-        icon: <FaJs size={25} className='text-[#f7df1e]' />,
+        icon: (
+            <span
+                className='inline-flex h-[25px] w-[25px] items-center justify-center text-[17px] font-black leading-none tracking-tight text-[#f7df1e] select-none'
+                aria-label='JavaScript'
+            >
+                JS
+            </span>
+        ),
         url: 'https://developer.mozilla.org/en-US/docs/Web/JavaScript',
         vivaDetails: javaScriptOverview
     },
@@ -42,7 +48,14 @@ export const techStackData = [
         name: 'TypeScript',
         mainCategory: 'frontend',
         category: 'Typed Language',
-        icon: <SiTypescript size={25} className='text-[#3178c6]' />,
+        icon: (
+            <span
+                className='inline-flex h-[25px] w-[25px] items-center justify-center text-[17px] font-black leading-none tracking-tight text-[#3178c6] select-none'
+                aria-label='TypeScript'
+            >
+                TS
+            </span>
+        ),
         url: 'https://www.typescriptlang.org/',
         vivaDetails: {
             whatIsIt: 'TypeScript is a strongly typed superset of JavaScript developed by Microsoft that compiles down to plain JavaScript.',
