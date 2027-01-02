@@ -70,11 +70,13 @@ export default function PricingAndPayment() {
 	const [paymentGateway, setPaymentGateway] = useState("BKASH");
 	const [isSubmitting, setIsSubmitting] = useState(false);
 	const [paymentSuccess, setPaymentSuccess] = useState(null);
+	const [paymentError, setPaymentError] = useState("");
 
 	// handle checkout submission
 	const handleCheckout = async (e) => {
 		e.preventDefault();
 		setIsSubmitting(true);
+		setPaymentError("");
 
 		const formData = new FormData(e.currentTarget);
 		const payload = {
@@ -93,32 +95,33 @@ export default function PricingAndPayment() {
 		};
 
 		try {
+			const token =
+				typeof window !== "undefined"
+					? localStorage.getItem("provash_agency_token")
+					: null;
+			const headers = { "Content-Type": "application/json" };
+			if (token) {
+				headers.Authorization = `Bearer ${token}`;
+			}
 			const res = await fetch(`${API_BASE_URL}/payments/initiate`, {
 				method: "POST",
-				headers: { "Content-Type": "application/json" },
+				credentials: "include",
+				headers,
 				body: JSON.stringify(payload),
 			});
 
 			const data = await res.json();
-			if (data.success) {
+			if (res.ok && data.success) {
 				setPaymentSuccess(data.data);
 			} else {
-				// fallback demonstration invoice
-				setPaymentSuccess({
-					transactionId: `txn_${Date.now()}`,
-					amount: payload.amount,
-					currency: "BDT",
-					status: "PENDING",
-				});
+				setPaymentError(
+					data.message || "Unable to initiate payment. Please try again.",
+				);
 			}
-		} catch (error) {
-			// console.log("payment initiation completed with offline notice", error)
-			setPaymentSuccess({
-				transactionId: `demo_txn_${Date.now()}`,
-				amount: payload.amount,
-				currency: "BDT",
-				status: "PENDING",
-			});
+		} catch (_error) {
+			setPaymentError(
+				"Failed to reach payment server. Please check your connection and try again.",
+			);
 		} finally {
 			setIsSubmitting(false);
 		}
@@ -301,6 +304,11 @@ export default function PricingAndPayment() {
 							</div>
 						) : (
 							<form onSubmit={handleCheckout} className="space-y-4">
+								{paymentError && (
+									<div className="p-3 rounded-xl bg-red-950/60 border border-red-500/40 text-red-300 text-xs">
+										{paymentError}
+									</div>
+								)}
 								<div>
 									<label className="block text-xs font-semibold text-slate-300 mb-1">
 										Full Name

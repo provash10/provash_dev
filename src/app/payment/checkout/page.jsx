@@ -42,13 +42,23 @@ function CheckoutContent() {
 
 		const fetchDetails = async () => {
 			try {
-				const res = await fetch(`${API_BASE_URL}/payments/${txn}`);
+				const token =
+					typeof window !== "undefined"
+						? localStorage.getItem("provash_agency_token")
+						: null;
+				const headers = token ? { Authorization: `Bearer ${token}` } : {};
+				const res = await fetch(`${API_BASE_URL}/payments/${txn}`, {
+					credentials: "include",
+					headers,
+				});
 				const data = await res.json();
-				if (data.success && data.data) {
+				if (res.ok && data.success && data.data) {
 					setPaymentData(data.data);
+				} else {
+					setError(data.message || "Payment record could not be loaded.");
 				}
 			} catch (_err) {
-				// console.log("offline payment lookup notice", _err)
+				setError("Failed to connect to payment server.");
 			} finally {
 				setIsLoading(false);
 			}
@@ -57,38 +67,43 @@ function CheckoutContent() {
 		fetchDetails();
 	}, [txn]);
 
-	// handle payment verification
+	// handle payment confirmation request honestly without faking completion
 	const handleConfirmPayment = async () => {
+		if (!txn) {
+			setError("Missing transaction reference.");
+			return;
+		}
 		setIsProcessing(true);
 		setError(null);
 
 		try {
-			const res = await fetch(
-				`${API_BASE_URL}/payments/verify/${txn || "demo"}`,
-				{
-					method: "POST",
-					headers: { "Content-Type": "application/json" },
-				},
-			);
+			const token =
+				typeof window !== "undefined"
+					? localStorage.getItem("provash_agency_token")
+					: null;
+			const headers = { "Content-Type": "application/json" };
+			if (token) {
+				headers.Authorization = `Bearer ${token}`;
+			}
+			const res = await fetch(`${API_BASE_URL}/payments/${txn}`, {
+				credentials: "include",
+				headers,
+			});
 			const data = await res.json();
 
-			if (data.success) {
-				const invoiceNum =
-					data.data?.invoiceNumber || paymentData?.invoiceNumber || txn;
-				router.push(
-					`/payment/success?invoice=${invoiceNum}&txn=${txn}&amount=${paymentData?.amount || queryAmount}&service=${encodeURIComponent(paymentData?.serviceTitle || queryService || "Agency Service")}`,
-				);
-			} else {
-				// fallback redirect for offline demo
-				router.push(
-					`/payment/success?invoice=INV-${txn.slice(0, 8)}&txn=${txn}&amount=${queryAmount || 15000}&service=${encodeURIComponent(queryService || "Agency Package")}`,
-				);
+			if (!res.ok || !data.success || !data.data) {
+				setError(data.message || "Unable to confirm transaction status right now.");
+				return;
 			}
-		} catch (_err) {
-			// console.log("simulation payment completion notice", _err)
+
+			const record = data.data;
+			const invoiceNum = record.invoiceNumber || txn;
+			const statusParam = record.status === "COMPLETED" ? "COMPLETED" : "PENDING";
 			router.push(
-				`/payment/success?invoice=INV-OFFLINE&txn=${txn}&amount=${queryAmount || 15000}&service=${encodeURIComponent(queryService || "Agency Package")}`,
+				`/payment/success?invoice=${encodeURIComponent(invoiceNum)}&txn=${encodeURIComponent(txn)}&amount=${encodeURIComponent(String(record.amount || queryAmount || 0))}&service=${encodeURIComponent(record.serviceTitle || queryService || "Agency Service")}&status=${statusParam}`,
 			);
+		} catch (_err) {
+			setError("Failed to verify transaction with server. Please try again.");
 		} finally {
 			setIsProcessing(false);
 		}

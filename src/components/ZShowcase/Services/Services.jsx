@@ -1,5 +1,8 @@
-import React from "react";
+"use client";
+
+import React, { useEffect, useState } from "react";
 import ServiceCard from "@/components/Cards/Showcase/ServiceCard";
+import { API_BASE_URL } from "@/lib/api";
 import {
   FaCode,
   FaRocket,
@@ -9,7 +12,7 @@ import {
   FaShieldAlt,
 } from "react-icons/fa";
 
-const servicesData = [
+const defaultServicesData = [
   {
     id: 1,
     title: "Full-Stack Web Development",
@@ -60,7 +63,41 @@ const servicesData = [
   },
 ];
 
+const pickServiceIcon = (category) => {
+  const key = String(category || "").toUpperCase();
+  if (key.includes("YOUTUBE")) return <FaRocket className="text-3xl text-cyan-400" />;
+  if (key.includes("SOCIAL")) return <FaLayerGroup className="text-3xl text-cyan-400" />;
+  if (key.includes("SEO")) return <FaTools className="text-3xl text-cyan-400" />;
+  if (key.includes("CONSULT")) return <FaShieldAlt className="text-3xl text-cyan-400" />;
+  return <FaCode className="text-3xl text-cyan-400" />;
+};
+
 const Services = () => {
+  const [servicesList, setServicesList] = useState(defaultServicesData);
+
+  // load live active services from backend with static fallback
+  useEffect(() => {
+    const loadServices = async () => {
+      try {
+        const res = await fetch(`${API_BASE_URL}/services`);
+        const data = await res.json();
+        if (res.ok && data?.success && Array.isArray(data.data) && data.data.length > 0) {
+          const mapped = data.data.map((srv) => ({
+            id: srv.id,
+            title: srv.title,
+            icon: pickServiceIcon(srv.category),
+            description: srv.shortDesc || srv.fullDesc || "",
+            skills: Array.isArray(srv.features) && srv.features.length > 0 ? srv.features.slice(0, 4) : [srv.category],
+          }));
+          setServicesList(mapped);
+        }
+      } catch (_err) {
+        // retain bundled showcase services when api is unreachable
+      }
+    };
+    loadServices();
+  }, []);
+
   return (
     <section className="w-full min-h-screen bg-[#070d19] text-white py-12 md:py-16 px-4 md:px-8 md:pr-32 lg:pr-36 xl:pr-40 flex flex-col items-center relative overflow-hidden">
       {/* Background glowing blurred blobs */}
@@ -91,7 +128,7 @@ const Services = () => {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 w-full max-w-7xl">
-        {servicesData.map((service) => (
+        {servicesList.map((service) => (
           <ServiceCard key={service.id} service={service} />
         ))}
       </div>

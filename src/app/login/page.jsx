@@ -27,6 +27,7 @@ export default function LoginPage() {
 		try {
 			const res = await fetch(`${API_BASE_URL}/auth/login`, {
 				method: "POST",
+				credentials: "include",
 				headers: { "Content-Type": "application/json" },
 				body: JSON.stringify({ email, password }),
 			});
@@ -170,14 +171,16 @@ export default function LoginPage() {
 
 					<GoogleLoginButton onError={setError} />
 
-					<button
-						type="button"
-						onClick={fillDemoAdmin}
-						className="w-full py-2.5 rounded-xl bg-slate-950 border border-cyan-500/30 hover:border-cyan-400 text-cyan-300 text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-2"
-					>
-						<Sparkles className="w-3.5 h-3.5" />
-						Auto-fill Super Admin Credentials
-					</button>
+					{process.env.NODE_ENV !== "production" && (
+						<button
+							type="button"
+							onClick={fillDemoAdmin}
+							className="w-full py-2.5 rounded-xl bg-slate-950 border border-cyan-500/30 hover:border-cyan-400 text-cyan-300 text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-2"
+						>
+							<Sparkles className="w-3.5 h-3.5" />
+							Auto-fill Super Admin Credentials
+						</button>
+					)}
 				</div>
 
 				{/* footer redirect */}

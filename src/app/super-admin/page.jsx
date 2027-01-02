@@ -1,11 +1,6 @@
-import SuperAdminConsole from "@/components/SuperAdmin/SuperAdminConsole";
+import { redirect } from "next/navigation";
 
-export const metadata = {
-	title: "Super Admin Console | Provash Agency",
-	description: "Executive control panel for super administrator",
-};
-
-// super admin top level route page
+// redirect duplicate top level route to canonical dashboard path
 export default function TopLevelSuperAdminPage() {
-	return <SuperAdminConsole />;
+	redirect("/dashboard/super-admin");
 }

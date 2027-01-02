@@ -59,7 +59,7 @@ const projectsData = [
       "High-throughput enterprise REST API with JWT authentication, refresh token rotation, Prisma ORM, and PostgreSQL caching.",
     techStack: ["Node.js", "Express.js", "PostgreSQL", "Prisma ORM", "Redis", "JWT"],
     image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=800&auto=format&fit=crop&q=80",
-    liveUrl: `${API_BASE_URL}/services`,
+    liveUrl: "/services",
     githubUrl: "https://github.com/provash10/ecommerce-backend-api",
   },
   {
@@ -70,7 +70,7 @@ const projectsData = [
       "Dedicated microservice for processing bKash tokenized checkout, SSLCommerz, and Stripe webhooks with idempotent logging.",
     techStack: ["Express.js", "TypeScript", "bKash API", "Stripe SDK", "Zod", "Docker"],
     image: "https://images.unsplash.com/photo-1563986768609-322da13575f3?w=800&auto=format&fit=crop&q=80",
-    liveUrl: `${API_BASE_URL}/testimonials`,
+    liveUrl: "/software",
     githubUrl: "https://github.com/provash10/payment-webhook-service",
   },
 ];

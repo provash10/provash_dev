@@ -23,6 +23,8 @@ function SuccessContent() {
 	const txn = searchParams.get("txn") || "TXN-SAMPLE";
 	const amount = searchParams.get("amount") || "15000";
 	const service = searchParams.get("service") || "Digital Agency Sprint";
+	const status = (searchParams.get("status") || "PENDING").toUpperCase();
+	const isVerified = status === "COMPLETED";
 
 	// print invoice trigger
 	const handlePrint = () => {
@@ -41,14 +43,16 @@ function SuccessContent() {
 				<div className="rounded-3xl bg-slate-900/90 border border-emerald-500/40 p-6 sm:p-8 shadow-[0_0_50px_rgba(16,185,129,0.15)] space-y-6 backdrop-blur-xl">
 					{/* success header badge */}
 					<div className="text-center space-y-3">
-						<div className="w-16 h-16 mx-auto rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center border-2 border-emerald-400/40 shadow-[0_0_25px_rgba(16,185,129,0.3)] animate-pulse">
+						<div className={`w-16 h-16 mx-auto rounded-full flex items-center justify-center border-2 ${isVerified ? "bg-emerald-500/20 text-emerald-400 border-emerald-400/40 shadow-[0_0_25px_rgba(16,185,129,0.3)]" : "bg-amber-500/20 text-amber-400 border-amber-400/40 shadow-[0_0_25px_rgba(245,158,11,0.3)]"}`}>
 							<CheckCircle2 className="w-9 h-9" />
 						</div>
 						<h1 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
-							Payment Completed!
+							{isVerified ? "Payment Completed!" : "Payment Request Submitted"}
 						</h1>
 						<p className="text-slate-400 text-xs sm:text-sm max-w-sm mx-auto">
-							Thank you for your order. Your project sprint has been initiated in our production roadmap.
+							{isVerified
+								? "Thank you for your order. Your project sprint has been initiated in our production roadmap."
+								: "Your transaction is awaiting verification. Once confirmed, your sprint status will update automatically in your portal."}
 						</p>
 					</div>
 
@@ -78,14 +82,20 @@ function SuccessContent() {
 
 						<div className="flex items-center justify-between">
 							<span className="text-slate-400">Payment Status</span>
-							<span className="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-[10px] font-bold">
-								PAID & VERIFIED
+							<span
+								className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold border ${
+									isVerified
+										? "bg-emerald-500/20 text-emerald-400 border-emerald-500/30"
+										: "bg-amber-500/20 text-amber-300 border-amber-500/30"
+								}`}
+							>
+								{isVerified ? "PAID & VERIFIED" : "PENDING VERIFICATION"}
 							</span>
 						</div>
 
 						<div className="flex items-center justify-between border-t border-slate-800 pt-3">
 							<span className="text-slate-300 font-bold text-sm">
-								Total Paid
+								{isVerified ? "Total Paid" : "Amount Due"}
 							</span>
 							<span className="text-xl font-black text-emerald-400">
 								৳{Number(amount).toLocaleString()} BDT

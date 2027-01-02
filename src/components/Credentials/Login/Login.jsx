@@ -3,6 +3,7 @@
 import Link from "next/link";
 import React, { useEffect, useState } from "react";
 import { User, LogOut, LayoutDashboard } from "lucide-react";
+import { API_BASE_URL } from "@/lib/api";
 
 // navigation login and profile action button
 const Login = () => {
@@ -20,7 +21,15 @@ const Login = () => {
 		}
 	}, []);
 
-	const handleLogout = () => {
+	const handleLogout = async () => {
+		try {
+			await fetch(`${API_BASE_URL}/auth/logout`, {
+				method: "POST",
+				credentials: "include",
+			});
+		} catch (_err) {
+			// continue clearing local session even if network fails
+		}
 		localStorage.removeItem("provash_agency_user");
 		localStorage.removeItem("provash_agency_token");
 		setUser(null);

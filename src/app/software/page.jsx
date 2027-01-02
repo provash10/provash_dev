@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
 	Layers,
 	ExternalLink,
@@ -14,6 +14,7 @@ import {
 	Search,
 	ShieldCheck,
 } from "lucide-react";
+import { API_BASE_URL } from "@/lib/api";
 import { softwareProducts } from "@/data/softwareData";
 import Footer from "@/components/HeaderFooter/Footer/Footer";
 
@@ -23,6 +24,43 @@ export default function SoftwareDirectoryPage() {
 
 	const [searchQuery, setSearchQuery] = useState("");
 	const [activeCategory, setActiveCategory] = useState("all");
+	const [catalog, setCatalog] = useState(softwareProducts);
+
+	// hydrate catalog with live backend software entries when available
+	useEffect(() => {
+		const loadLiveSoftware = async () => {
+			try {
+				const res = await fetch(`${API_BASE_URL}/software`);
+				const data = await res.json();
+				if (res.ok && data?.success && Array.isArray(data.data) && data.data.length > 0) {
+					const fallbackBySlug = new Map(softwareProducts.map((p) => [p.slug, p]));
+					const mergedLive = data.data.map((item) => {
+						const fallback = fallbackBySlug.get(item.slug);
+						return {
+							...fallback,
+							...item,
+							id: item.slug || item.id,
+							badge: fallback?.badge || item.status || "LIVE",
+							border: fallback?.border || "border-cyan-500/35",
+							glow: fallback?.glow || "shadow-[0_0_25px_rgba(6,182,212,0.12)]",
+							gradient: fallback?.gradient || "from-cyan-500/20 via-blue-600/10 to-transparent",
+							startingPrice: fallback?.startingPrice || "Custom Quote",
+							features: Array.isArray(item.features) && item.features.length > 0 ? item.features : fallback?.features || [],
+							techStack: Array.isArray(item.techStack) && item.techStack.length > 0 ? item.techStack : fallback?.techStack || [],
+						};
+					});
+					const liveSlugs = new Set(mergedLive.map((p) => p.slug));
+					setCatalog([
+						...mergedLive,
+						...softwareProducts.filter((p) => !liveSlugs.has(p.slug)),
+					]);
+				}
+			} catch (_err) {
+				// fallback cleanly to bundled software catalog
+			}
+		};
+		loadLiveSoftware();
+	}, []);
 
 	const categories = [
 		{ id: "all", label: "All Software" },
@@ -32,7 +70,7 @@ export default function SoftwareDirectoryPage() {
 		{ id: "health", label: "HealthTech" },
 	];
 
-	const filteredSoftware = softwareProducts.filter((item) => {
+	const filteredSoftware = catalog.filter((item) => {
 		const matchesSearch =
 			item.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
 			item.category.toLowerCase().includes(searchQuery.toLowerCase()) ||

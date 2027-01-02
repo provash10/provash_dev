@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useParams, notFound } from "next/navigation";
-import React from "react";
+import React, { useEffect, useState } from "react";
 import {
 	ArrowLeft,
 	ExternalLink,
@@ -17,6 +17,7 @@ import {
 	Server,
 	Layers,
 } from "lucide-react";
+import { API_BASE_URL } from "@/lib/api";
 import { softwareProducts } from "@/data/softwareData";
 import Footer from "@/components/HeaderFooter/Footer/Footer";
 
@@ -27,7 +28,33 @@ export default function SingleSoftwarePage() {
 	const params = useParams();
 	const slug = params?.slug;
 
-	const software = softwareProducts.find((item) => item.slug === slug);
+	const fallbackSoftware = softwareProducts.find((item) => item.slug === slug) || null;
+	const [software, setSoftware] = useState(fallbackSoftware);
+
+	// refresh single software record from backend when available
+	useEffect(() => {
+		if (!slug) return;
+		const loadDetail = async () => {
+			try {
+				const res = await fetch(`${API_BASE_URL}/software/${slug}`);
+				const data = await res.json();
+				if (res.ok && data?.success && data.data) {
+					setSoftware((prev) => ({
+						...prev,
+						...data.data,
+						id: data.data.slug || data.data.id,
+						badge: prev?.badge || data.data.status || "LIVE",
+						startingPrice: prev?.startingPrice || "Custom Quote",
+						features: Array.isArray(data.data.features) && data.data.features.length > 0 ? data.data.features : prev?.features || [],
+						techStack: Array.isArray(data.data.techStack) && data.data.techStack.length > 0 ? data.data.techStack : prev?.techStack || [],
+					}));
+				}
+			} catch (_err) {
+				// retain static fallback record on offline errors
+			}
+		};
+		loadDetail();
+	}, [slug]);
 
 	if (!software) {
 		return (

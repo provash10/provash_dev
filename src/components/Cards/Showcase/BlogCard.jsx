@@ -330,10 +330,20 @@ const BlogCard = () => {
         };
 
         try {
+            const authToken = typeof window !== 'undefined'
+                ? localStorage.getItem('provash_agency_token')
+                : null;
+            if (!authToken) {
+                setErrorMessage('Please sign in as an admin to publish articles.');
+                setIsSubmitting(false);
+                return;
+            }
             const res = await fetch(`${API_BASE_URL}/blogs`, {
                 method: 'POST',
+                credentials: 'include',
                 headers: {
-                    'Content-Type': 'application/json'
+                    'Content-Type': 'application/json',
+                    Authorization: `Bearer ${authToken}`
                 },
                 body: JSON.stringify(payload)
             });

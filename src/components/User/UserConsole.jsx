@@ -27,6 +27,7 @@ export default function UserConsole() {
 	const [currentUser, setCurrentUser] = useState(null);
 	const [token, setToken] = useState("");
 	const [myInquiries, setMyInquiries] = useState([]);
+	const [myPayments, setMyPayments] = useState([]);
 	const [isLoading, setIsLoading] = useState(true);
 	const [activeTab, setActiveTab] = useState("projects");
 
@@ -44,6 +45,7 @@ export default function UserConsole() {
 			setCurrentUser(parsed);
 			setToken(storedToken);
 			fetchMyInquiries(storedToken);
+			fetchMyPayments(storedToken);
 		} catch (_err) {
 			// console.log("error parsing user session", _err)
 			router.push("/login");
@@ -54,6 +56,7 @@ export default function UserConsole() {
 		setIsLoading(true);
 		try {
 			const res = await fetch(`${API_BASE_URL}/inquiries/my-inquiries`, {
+				credentials: "include",
 				headers: { Authorization: `Bearer ${authToken}` },
 			});
 			const data = await res.json();
@@ -67,7 +70,31 @@ export default function UserConsole() {
 		}
 	};
 
-	const handleLogout = () => {
+	// fetch logged in user payment history from backend
+	const fetchMyPayments = async (authToken) => {
+		try {
+			const res = await fetch(`${API_BASE_URL}/payments/my/history`, {
+				credentials: "include",
+				headers: { Authorization: `Bearer ${authToken}` },
+			});
+			const data = await res.json();
+			if (res.ok && data.success && Array.isArray(data.data)) {
+				setMyPayments(data.data);
+			}
+		} catch (_err) {
+			// ignore transient offline errors on client dashboard load
+		}
+	};
+
+	const handleLogout = async () => {
+		try {
+			await fetch(`${API_BASE_URL}/auth/logout`, {
+				method: "POST",
+				credentials: "include",
+			});
+		} catch (_err) {
+			// continue clearing local session even if server logout fails
+		}
 		localStorage.removeItem("provash_agency_user");
 		localStorage.removeItem("provash_agency_token");
 		router.push("/login");
@@ -206,6 +233,17 @@ export default function UserConsole() {
 					</button>
 
 					<button
+						onClick={() => setActiveTab("payments")}
+						className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+							activeTab === "payments"
+								? "bg-cyan-500/20 text-cyan-300 border border-cyan-500/50 shadow-[0_0_15px_rgba(6,182,212,0.2)]"
+								: "text-slate-400 hover:text-white hover:bg-slate-900"
+						}`}
+					>
+						Payments & Invoices ({myPayments.length})
+					</button>
+
+					<button
 						onClick={() => setActiveTab("timeline")}
 						className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
 							activeTab === "timeline"
@@ -305,6 +343,77 @@ export default function UserConsole() {
 
 										<div className="p-3.5 rounded-xl bg-slate-900/60 border border-slate-800/80 text-xs text-slate-300 italic">
 											"{inq.message}"
+										</div>
+									</div>
+								))}
+							</div>
+						)}
+					</div>
+				)}
+
+				{/* tab content client payment history */}
+				{activeTab === "payments" && (
+					<div className="p-6 rounded-3xl bg-[#091733]/90 border border-cyan-500/25 shadow-xl space-y-6">
+						<div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-800">
+							<div>
+								<h3 className="text-lg font-bold text-white">Payment History & Invoices</h3>
+								<p className="text-slate-400 text-xs">View all transactions and verification status linked to your account.</p>
+							</div>
+							<button
+								type="button"
+								onClick={() => token && fetchMyPayments(token)}
+								className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 text-xs font-bold hover:bg-cyan-500/30 transition-all cursor-pointer self-start sm:self-auto"
+							>
+								<RefreshCw className="w-3.5 h-3.5" />
+								Refresh
+							</button>
+						</div>
+
+						{myPayments.length === 0 ? (
+							<div className="text-center py-12 space-y-3">
+								<div className="w-12 h-12 rounded-2xl bg-cyan-950/80 border border-cyan-500/30 flex items-center justify-center text-cyan-400 mx-auto">
+									<FileText className="w-6 h-6" />
+								</div>
+								<h4 className="text-base font-bold text-white">No Payments Found</h4>
+								<p className="text-slate-400 text-xs max-w-sm mx-auto">
+									Any invoices initiated while logged in will appear here with real-time status tracking.
+								</p>
+							</div>
+						) : (
+							<div className="space-y-3">
+								{myPayments.map((pay) => (
+									<div
+										key={pay.id}
+										className="p-4 rounded-2xl bg-slate-950/70 border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+									>
+										<div className="space-y-1">
+											<div className="flex flex-wrap items-center gap-2">
+												<span className="font-bold text-sm text-white">{pay.serviceTitle}</span>
+												<span
+													className={`text-[10px] px-2.5 py-0.5 rounded-full font-bold uppercase tracking-wider border ${
+														pay.status === "COMPLETED"
+															? "bg-emerald-950 text-emerald-300 border-emerald-500/40"
+															: pay.status === "FAILED"
+																? "bg-red-950 text-red-300 border-red-500/40"
+																: "bg-amber-950 text-amber-300 border-amber-500/40"
+													}`}
+												>
+													{pay.status}
+												</span>
+											</div>
+											<div className="text-[11px] text-slate-400 font-mono">
+												{pay.transactionId} • {pay.paymentGateway} • {new Date(pay.createdAt).toLocaleDateString()}
+											</div>
+										</div>
+										<div className="text-right">
+											<div className="text-base font-black text-cyan-300">
+												{pay.currency || "BDT"} {Number(pay.amount).toLocaleString()}
+											</div>
+											{pay.invoiceNumber && (
+												<div className="text-[10px] text-slate-400 font-mono">
+													#{pay.invoiceNumber}
+												</div>
+											)}
 										</div>
 									</div>
 								))}
